@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Escolar — Usuarios</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+<img src="img/logo.png" alt="Logo de la escuela" width="60">
+<h1>Sistema Escolar</h1>
+</header>
+
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="/login.html">Iniciar sesión</a></li>
+<li><a href="#registro">Registrar usuario</a></li>
+<li><a href="#lista">Lista de usuarios</a></li>
+<li><a href="#resumen">Resumen</a></li>
+</ul>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+<h2>Panel</h2>
+<ul>
+<li><a href="#lista">Usuarios</a></li>
+<li><a href="#registro">Nuevo usuario</a></li>
+<li><a href="#resumen">Roles</a></li>
+</ul>
+</aside>
+<main class="contenido">
+
+<section id="registro">
+<h2 id="titulo-formulario">Registrar usuario</h2>
+<form id="form-usuario" action="/api/usuarios" method="post" autocomplete="off">
+<label for="nombre">Nombre completo:</label>
+<input type="text" id="nombre" name="nombre" placeholder="Ingresa el nombre completo" required>
+
+<label for="usuario">Usuario:</label>
+<input type="text" id="usuario" name="usuario" placeholder="Ej. ana_lopez" required>
+
+<label for="contrasena">Contraseña:</label>
+<input type="password" id="contrasena" name="contrasena" placeholder="Ingresa la contraseña" autocomplete="new-password" required>
+
+<label for="rol">Rol:</label>
+<select id="rol" name="rol" required>
+<option value="alumno">Alumno</option>
+<option value="maestro">Maestro</option>
+<option value="admin">Administrador</option>
+</select>
+
+<button type="submit" id="btn-registrar">Registrar</button>
+<button type="reset" id="btn-limpiar">Limpiar</button>
+</form>
+</section>
+
+<section id="lista">
+<h2>Usuarios registrados</h2>
+<button type="button" id="btn-actualizar">Actualizar</button>
+
+<table id="tabla-usuarios">
+<thead>
+<tr>
+<th>Usuario</th>
+<th>Nombre</th>
+<th>Rol</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p id="tabla-estado"></p>
+</section>
+
+<section id="resumen" class="tarjetas">
+<div class="card">
+<h3>Total usuarios</h3>
+<p id="total-usuarios">0</p>
+</div>
+<div class="card">
+<h3>Alumnos</h3>
+<p id="total-alumnos">0</p>
+</div>
+<div class="card">
+<h3>Maestros</h3>
+<p id="total-maestros">0</p>
+</div>
+<div class="card">
+<h3>Administradores</h3>
+<p id="total-administradores">0</p>
+</div>
+
+<div class="acciones-js">
+<button type="button" id="btn-mensaje">Mostrar mensaje</button>
+<p id="resultado" class="resultado"></p>
+</div>
+</section>
+
+<section id="api-demo">
+  <h2>Consultar API</h2>
+
+  <div class="botones-api">
+    <button type="button" data-endpoint="/api/hola">Hola</button>
+    <button type="button" data-endpoint="/api/hora">Hora</button>
+    <button type="button" data-endpoint="/api/version">Versión</button>
+    <button type="button" data-endpoint="/api/status">Estado</button>
+  </div>
+
+  <p id="api-resultado">Pulsa un botón...</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+<p>&copy; 2025 Sistema Escolar — Actividad 34</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
