@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de usuario</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <h1>Registrar usuario</h1>
+
+  <form id="form-usuario" action="/api/usuarios" method="POST" autocomplete="off">
+    <label for="nombre">Nombre completo:</label>
+    <input type="text" id="nombre" name="nombre" placeholder="Ingresa el nombre completo" required>
+
+    <label for="usuario">Usuario:</label>
+    <input type="text" id="usuario" name="usuario" placeholder="Ej. ana_lopez" required>
+
+    <label for="contrasena">Contraseña:</label>
+    <input type="password" id="contrasena" name="contrasena" placeholder="Ingresa la contraseña" autocomplete="new-password" required>
+
+    <label for="rol">Rol:</label>
+    <select id="rol" name="rol" required>
+      <option value="alumno">Alumno</option>
+      <option value="maestro">Maestro</option>
+      <option value="admin">Administrador</option>
+    </select>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p id="resultado" class="resultado"></p>
+
+  <p style="margin-top: 20px;"><a href="/index.html">← Volver al inicio</a></p>
+
+  <script>
+    const form = document.querySelector('#form-usuario');
+    const resultado = document.querySelector('#resultado');
+
+    function mostrarResultado(mensaje, tipo) {
+      resultado.textContent = mensaje;
+      resultado.classList.remove('ok', 'error');
+      resultado.classList.add('visible', tipo);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const datos = {
+        nombre: document.querySelector('#nombre').value.trim(),
+        usuario: document.querySelector('#usuario').value.trim(),
+        contrasena: document.querySelector('#contrasena').value,
+        rol: document.querySelector('#rol').value
+      };
+
+      if (!datos.nombre || !datos.usuario || !datos.contrasena || !datos.rol) {
+        mostrarResultado('Completa todos los campos.', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/usuarios', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+
+        if (!res.ok) {
+          const error = await res.json().catch(() => null);
+          throw new Error(error && error.error ? error.error : `HTTP ${res.status}`);
+        }
+
+        mostrarResultado('Usuario registrado correctamente.', 'ok');
+        form.reset();
+      } catch (err) {
+        mostrarResultado(`Error: ${err.message}`, 'error');
+      }
+    });
+  </script>
+</body>
+</html>
