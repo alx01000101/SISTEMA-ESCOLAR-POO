@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Escolar — Archivos</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header>
+<img src="/img/logo.png" alt="Logo de la escuela" width="56">
+<h1>Gestión de archivos</h1>
+<div id="sesion-info" class="sesion-info" hidden>
+<span id="sesion-usuario"></span>
+<button type="button" id="btn-logout">Cerrar sesión</button>
+</div>
+</header>
+
+<nav>
+<ul>
+<li><a href="/index.html">Inicio</a></li>
+<li><a href="/archivos.html">Archivos</a></li>
+<li data-rol="admin" hidden><a href="/admin.html">Panel administrativo</a></li>
+</ul>
+</nav>
+
+<main class="contenido archivos-main">
+
+<section id="subir" data-rol="admin,maestro" hidden>
+<h2>Subir archivo</h2>
+<form id="form-subir" autocomplete="off">
+<label for="input-archivo">Selecciona un documento:</label>
+<input type="file" id="input-archivo" required>
+<button type="submit" id="btn-subir">Subir archivo</button>
+</form>
+<p id="subir-mensaje" class="mensaje" hidden></p>
+<p class="archivos-ayuda">Tamaño máximo: 10 MB. Los archivos se guardan en la carpeta privada del servidor.</p>
+</section>
+
+<section id="lista-archivos">
+<div class="archivos-cabecera">
+<div>
+<h2>Archivos disponibles</h2>
+<p id="archivos-estado" class="archivos-estado">Cargando...</p>
+</div>
+<button type="button" id="btn-actualizar-archivos">Actualizar</button>
+</div>
+
+<table id="tabla-archivos">
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Tamaño</th>
+<th>Fecha</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</section>
+
+<footer>
+<p>&copy; 2025 Sistema Escolar — Actividad 43</p>
+</footer>
+
+</main>
+
+<script src="/js/archivos.js"></script>
+</body>
+</html>
