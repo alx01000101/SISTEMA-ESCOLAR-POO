@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Escolar — Iniciar sesión</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="pagina-login">
+
+<main class="login-container">
+<img src="img/logo.png" alt="Logo de la escuela" width="72">
+<h1>Sistema Escolar</h1>
+<p class="login-subtitulo">Inicia sesión para continuar</p>
+
+<form id="form-login" autocomplete="on">
+<label for="usuario">Usuario:</label>
+<input type="text" id="usuario" name="usuario"
+       autocomplete="username" placeholder="Ej. admin" required>
+
+<label for="contrasena">Contraseña:</label>
+<input type="password" id="contrasena" name="contrasena"
+       autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+
+<button type="submit" id="btn-login">Iniciar sesión</button>
+</form>
+
+<p id="login-mensaje" class="mensaje" role="status"></p>
+
+<p class="login-enlace"><a href="/">Volver al inicio</a></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
